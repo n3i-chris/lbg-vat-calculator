@@ -5,7 +5,9 @@ pipeline {
         dockerCreds         = credentials('dockerhub_login') // exposes dockerCreds_USR / dockerCreds_PSW
         registry            = "${dockerCreds_USR}/vatcal"
         registryCredentials = "dockerhub_login"
-        dockerImage         = "" // set later
+        dockerImage         = "" // set later,
+        TF_VAR_subnet_id = "subnet-089ad030aff5373cc",
+        TF_VAR_security_group_ids = "sg-0e419411c5ad6920f"
     }
     stages {
         stage('Run Tests') {
